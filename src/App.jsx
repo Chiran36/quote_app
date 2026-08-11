@@ -1,11 +1,10 @@
-import React from 'react'
 import Header from './components/Header'
 import QuoteCard from './components/QuoteCard'
 import UseEffectDemo from './components/UseEffectDemo'
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800">
+    <div className="min-h-screen bg-slate-950 text-slate-100">
       <Header />
 
       <main className="container mx-auto px-4 py-8">
@@ -16,7 +15,7 @@ export default function App() {
               author={"Franklin D. Roosevelt"}
             />
 
-            <p className="mt-4 text-sm text-slate-600">
+            <p className="mt-4 text-sm text-slate-400">
               Note: All interactivity and data fetching should be implemented by you. This layout is intentionally minimal so you can practice useEffect.
             </p>
           </section>
@@ -27,7 +26,7 @@ export default function App() {
         </div>
       </main>
 
-      <footer className="border-t bg-white py-4">
+      <footer className="border-t border-slate-800 bg-slate-950 py-4">
         <div className="container mx-auto px-4 text-center text-sm text-slate-500">
           Built for learning useEffect — wiring and logic is yours.
         </div>
