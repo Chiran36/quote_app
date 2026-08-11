@@ -1,8 +1,30 @@
 import Header from './components/Header'
 import QuoteCard from './components/QuoteCard'
-import UseEffectDemo from './components/UseEffectDemo'
+import { useEffect,useState } from 'react';
+
+const KEY="y7zI52AHG3YCQBi0kKqONqOuXmJiVpdq5l5O1Jwi"
 
 export default function App() {
+
+  const [quote,setQuote] = useState(null);
+  const [author,setAuthor] = useState(null);
+
+  useEffect(()=>{
+
+     async function fetchQuote(){
+      const res = await fetch(`https://api.api-ninjas.com/v2/quotes`,{
+        headers: {
+    "X-Api-Key": KEY
+  }
+      });
+      const data = await res.json();
+      setQuote(()=>data[0].quote);
+      setAuthor(()=>data[0].author);
+      
+     }
+     fetchQuote();
+
+  },[])
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
       <Header />
@@ -21,7 +43,7 @@ export default function App() {
           </section>
 
           <aside className="md:col-span-1">
-            <UseEffectDemo />
+           
           </aside>
         </div>
       </main>
